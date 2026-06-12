@@ -1,0 +1,44 @@
+/* ── Design Tokens ── */
+:root {
+  --bg:          #07090f;
+  --surface:     #0f1524;
+  --surface-2:   #151d30;
+  --border:      #1e2a42;
+  --accent:      #4f8ef7;
+  --accent-dim:  #2a4e8a;
+  --accent-glow: rgba(79, 142, 247, 0.15);
+  --text:        #e8edf5;
+  --text-mid:    #8b9ab5;
+  --text-dim:    #4a5568;
+  --mono:        'JetBrains Mono', monospace;
+  --sans:        'Space Grotesk', sans-serif;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
