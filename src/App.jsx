@@ -4,7 +4,7 @@ import './App.css';
 /* ── Data ── */
 const data = {
   name: 'Ben Kennard A. Ong',
-  title: 'Software Engineer · Junior Developer · Technology Analyst',
+  title: 'Software Engineer · Junior Developer · Web Developer',
   location: 'Manila, Philippines',
   phone: '+63 976 242 7665',
   email: 'benkennardong@proton.me',
@@ -13,16 +13,62 @@ const data = {
   summary:
     'BS–MS Computer Science graduate from De La Salle University. Equipped with theoretical foundations and hands-on project experience in software development, equivalent to early-career technical roles. Seeking to contribute strong technical aptitude, problem-solving ability, and fast learning capacity in a high-performance software environment.',
   skills: {
-    'Technical': ['Python', 'Java', 'SQL', 'Spring Boot', 'ANTLR4', 'PostgreSQL', 'Git'],
+    'Technical': ['Python', 'Java', 'SQL', 'Spring Boot', 'React', 'Angular', 'ANTLR4', 'PostgreSQL', 'Git'],
     'Analytical': ['Algorithm Design', 'Data Modeling', 'Problem Decomposition', 'Performance Analysis', 'Logical Reasoning'],
     'Professional': ['Team Collaboration', 'Technical Documentation', 'Structured Communication', 'Rapid Skill Acquisition'],
   },
-    projects: [
+
+  /* ── Personal projects shown first — deployed, linkable, self-directed ── */
+  personalProjects: [
+    {
+      title: 'Movie Database Web App',
+      type: 'Personal Project',
+      tech: ['React', 'JavaScript', 'Vercel'],
+      liveUrl: 'https://movie-website-front-end-wine.vercel.app/auth',
+      githubUrl: 'https://github.com/OngBen/MovieWebsiteFrontEnd',
+      summary: 'Movie browsing app built with React JS and a TMDb API. Features user authentication, search, and a personalised watchlist. Fully deployed and publicly accessible.',
+      bullets: [],
+    },
+    {
+      title: 'Task Manager Web App',
+      type: 'Personal Project',
+      tech: ['Angular', 'TypeScript', 'React Based Forms', 'Tailwind CSS', 'Vercel'],
+      liveUrl: 'https://task-manager-tau-bay.vercel.app/',
+      githubUrl: 'https://github.com/OngBen/task-manager',
+      summary: 'Angular-based task manager with drag-and-drop task management across Todo, In Progress, and Done columns. Features reactive forms for task creation with duplicate validation, signal-based state, and UI built with Tailwind CSS.',
+      bullets: [],
+    },
+    {
+      title: 'Personal Portfolio Website',
+      type: 'Personal Project',
+      tech: ['React', 'JavaScript', 'CSS', 'Vercel'],
+      liveUrl: 'https://personal-portfolio-three-bay-65.vercel.app/',
+      githubUrl: 'https://github.com/OngBen/PersonalPortfolio',
+      summary: 'React-based developer portfolio showcasing personal and academic work. Built with a focus on responsive design, smooth scroll-tracking navigation, and clean component structure.',
+      bullets: [],
+    },
+    {
+      title: 'Tampermonkey Browser Scripts',
+      type: 'Personal Project',
+      tech: ['JavaScript', 'DOM Manipulation', 'Tampermonkey', 'Userscripts'],
+      demoLinks: [
+        { label: 'Demo — Video Skip Controls', url: 'https://youtu.be/F8wlyNOYvd0' },
+        { label: 'Demo — Sort Restore', url: 'https://youtu.be/MZ_37Ls7Cuc' },
+      ],
+      summary: 'Two userscripts built to improve video watching experience: a video skip-control script that allows users to modify the amount of seconds skipped using the left/right arrow keys and a script that restores the ability to sort YouTube videos by upload date and popularity (a feature removed by YouTube). Demo videos provided in lieu of source code',
+      bullets: [
+        'Video Skip Controls: modifies the number of seconds skipped by pressing left/right arrow keys. Applicable on YouTube, ok.ru, VK, and all major streaming sites.',
+        'Sort Restore: re-enables the ability to sort a channel\'s videos by upload date and popularity — a feature YouTube removed — by patching the rendered UI at runtime.',
+      ],
+    },
+  ],
+
+  /* ── Academic projects ── */
+  projects: [
     {
       title: 'Comparative Analysis of Single-Dimensional and Multi-Dimensional Dialogue Act Classification Models Based on Dimensionality and Task Independence (Thesis Project)',
-      type: 'Individual Project',
+      type: 'Academic — Individual',
       tech: ['Python', 'BERT', 'NLP', 'ISO 24617-2'],
-      // summary segments: { text, bold }
       summary: [
         { text: 'Individual Project.', bold: true },
         { text: ' Thesis research that aimed to investigate the impacts of dimensionality and task independence on dialogue act (DA) classification. For the project, ', bold: false },
@@ -46,7 +92,7 @@ const data = {
     },
     {
       title: 'Optimizing Semantic Segmentation with NAS-BNN and Weight Flip Frequency Pruning',
-      type: 'Collaborative Project',
+      type: 'Academic — Collaborative',
       tech: ['Python', 'DeepLabV3+', 'BNN', 'NAS'],
       summary: [
         { text: 'Collaborative Project.', bold: true },
@@ -65,7 +111,7 @@ const data = {
     },
     {
       title: 'Design and Implementation of Programming Language for Storytelling',
-      type: 'Collaborative Project',
+      type: 'Academic — Collaborative',
       tech: ['ANTLR4', 'Interpreter Design', 'Lexer/Parser'],
       summary: [
         { text: 'Collaborative project.', bold: true },
@@ -88,7 +134,7 @@ const data = {
     },
     {
       title: 'Implementation of Student Course Enlistment System',
-      type: 'Collaborative Project',
+      type: 'Academic — Collaborative',
       tech: ['Java', 'Spring Boot', 'PostgreSQL', 'Gradle'],
       summary: [
         { text: 'Collaborative project.', bold: true },
@@ -102,6 +148,7 @@ const data = {
       ],
     },
   ],
+
   education: [
     {
       degree: 'BS (Honors) & MS (Honors) in Computer Science',
@@ -129,7 +176,7 @@ function NavBar({ active }) {
           <li key={l}>
             <a
               href={`#${l.toLowerCase()}`}
-              className={active === l.toLowerCase() ? "navLinkActive" : "navLink"}
+              className={active === l.toLowerCase() ? 'navLinkActive' : 'navLink'}
             >
               {l}
             </a>
@@ -205,50 +252,121 @@ function Skills() {
   );
 }
 
+/* ── Personal project card (always expanded, links visible) ── */
+function PersonalProjectCard({ p }) {
+  return (
+    <div className="projectCard personalCard">
+      <div className="projectHeader personalHeader">
+        <div className="projectHeaderLeft">
+          <span className="projectType personalType">{p.type}</span>
+          <h3 className="projectTitle">{p.title}</h3>
+          <div className="techTags">
+            {p.tech.map((t) => (
+              <span key={t} className="techTag">{t}</span>
+            ))}
+          </div>
+        </div>
+        {/* Live / GitHub / Demo links */}
+        <div className="projectLinks">
+          {p.liveUrl && (
+            <a href={p.liveUrl} target="_blank" rel="noreferrer" className="projectLinkBtn livebtn">
+              ↗ Live
+            </a>
+          )}
+          {p.githubUrl && (
+            <a href={p.githubUrl} target="_blank" rel="noreferrer" className="projectLinkBtn gitbtn">
+              GitHub
+            </a>
+          )}
+          {p.demoLinks && p.demoLinks.map((d) => (
+            <a key={d.url} href={d.url} target="_blank" rel="noreferrer" className="projectLinkBtn demobtn">
+              ▶ {d.label}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="projectBody personalBody">
+        <p className="projectSummary">{p.summary}</p>
+        <ul className="projectBullets">
+          {p.bullets.map((b, bi) => (
+            <li key={bi}>{b}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* ── Academic project card (collapsible, unchanged behaviour) ── */
+function AcademicProjectCard({ p, isOpen, onToggle }) {
+  return (
+    <div className="projectCard">
+      <button
+        className="projectHeader"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+      >
+        <div className="projectHeaderLeft">
+          <span className="projectType">{p.type}</span>
+          <h3 className="projectTitle">{p.title}</h3>
+          <div className="techTags">
+            {p.tech.map((t) => (
+              <span key={t} className="techTag">{t}</span>
+            ))}
+          </div>
+        </div>
+        <span className={`chevron ${isOpen ? 'chevronOpen' : ''}`}>▾</span>
+      </button>
+      {isOpen && (
+        <div className="projectBody">
+          <p className="projectSummary">
+            {p.summary.map((seg, si) =>
+              seg.bold ? <strong key={si}>{seg.text}</strong> : <span key={si}>{seg.text}</span>
+            )}
+          </p>
+          <ul className="projectBullets">
+            {p.bullets.map((segs, bi) => (
+              <li key={bi}>
+                {segs.map((seg, si) =>
+                  seg.bold ? <strong key={si}>{seg.text}</strong> : <span key={si}>{seg.text}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Projects() {
-  const [open, setOpen] = useState(null);
+  const [openAcademic, setOpenAcademic] = useState(null);
+
   return (
     <section className="section" id="projects">
       <SectionLabel>Projects</SectionLabel>
+
+      {/* ── Academic projects ── */}
+      <div className="projectGroupLabel academicGroupLabel">Academic</div>
       <div className="projectList">
         {data.projects.map((p, i) => (
-          <div key={i} className="projectCard">
-            <button
-              className="projectHeader"
-              onClick={() => setOpen(open === i ? null : i)}
-              aria-expanded={open === i}
-            >
-              <div className="projectHeaderLeft">
-                <span className="projectType">{p.type}</span>
-                <h3 className="projectTitle">{p.title}</h3>
-                <div className="techTags">
-                  {p.tech.map((t) => (
-                    <span key={t} className="techTag">{t}</span>
-                  ))}
-                </div>
-              </div>
-              <span className={`chevron ${open === i ? 'chevronOpen' : ''}`}>▾</span>
-            </button>
-            {open === i && (
-              <div className="projectBody">
-                <p className="projectSummary">
-                  {p.summary.map((seg, si) =>
-                    seg.bold ? <strong key={si}>{seg.text}</strong> : <span key={si}>{seg.text}</span>
-                  )}
-                </p>
-                <ul className="projectBullets">
-                  {p.bullets.map((segs, bi) => (
-                    <li key={bi}>
-                      {segs.map((seg, si) =>
-                        seg.bold ? <strong key={si}>{seg.text}</strong> : <span key={si}>{seg.text}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+          <AcademicProjectCard
+            key={i}
+            p={p}
+            isOpen={openAcademic === i}
+            onToggle={() => setOpenAcademic(openAcademic === i ? null : i)}
+          />
         ))}
+
+      {/* ── Personal projects ── */}
+      <div className="projectGroupLabel">Personal</div>
+      <div className="projectList">
+        {data.personalProjects.map((p, i) => (
+          <PersonalProjectCard key={i} p={p} />
+        ))}
+      </div>
+
+      
       </div>
     </section>
   );

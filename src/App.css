@@ -466,6 +466,110 @@ a:focus .chip {
   color: var(--accent);
 }
 
+/* ── Project group labels ── */
+.projectGroupLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  font-weight: 600;
+  margin-bottom: 12px;
+  margin-top: 40px;
+  padding-left: 2px;
+}
+
+.academicGroupLabel {
+  color: var(--text-dim);
+}
+
+/* ── Personal project card overrides ── */
+.personalCard {
+  border-color: var(--accent-dim);
+  background: var(--surface);
+}
+
+.personalCard:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px rgba(67, 56, 202, 0.1);
+}
+
+.personalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  cursor: default;
+}
+
+.personalType {
+  color: var(--amber) !important;
+}
+
+/* ── Project link buttons ── */
+.projectLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+.projectLinkBtn {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 7px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  border: 1px solid transparent;
+}
+
+.livebtn {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.livebtn:hover {
+  background: #3730a3;
+  border-color: #3730a3;
+}
+
+.gitbtn {
+  background: var(--surface-2);
+  color: var(--text-mid);
+  border-color: var(--border);
+}
+
+.gitbtn:hover {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border-color: var(--accent-dim);
+}
+
+.demobtn {
+  background: #FEF3C7;
+  color: var(--amber);
+  border-color: #FCD34D;
+  font-size: 10px;
+}
+
+.demobtn:hover {
+  background: #FDE68A;
+  border-color: var(--amber);
+}
+
+.personalBody {
+  background: var(--bg);
+  border-top: 1px solid var(--accent-dim);
+  padding: 6px 24px 8px;
+  animation: slideDown 0.2s ease;
+}
+
 /* ── Footer ── */
 .footer {
   border-top: 1px solid var(--border);
