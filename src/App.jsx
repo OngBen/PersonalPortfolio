@@ -55,10 +55,10 @@ const data = {
         { label: 'Demo — Video Skip Controls', url: 'https://youtu.be/F8wlyNOYvd0' },
         { label: 'Demo — Sort Restore', url: 'https://youtu.be/MZ_37Ls7Cuc' },
       ],
-      summary: 'Two userscripts built to improve video watching experience: a video skip-control script that allows users to modify the amount of seconds skipped using the left/right arrow keys and a script that restores the ability to sort YouTube videos by upload date and popularity (a feature removed by YouTube). Demo videos provided in lieu of source code',
+      summary: 'Two userscripts built to improve video watching experience: a video skip-control script that allows users to modify the amount of seconds skipped using the left/right arrow keys and a script that restores the ability to sort YouTube videos by upload date and view count (a feature removed by YouTube). Demo videos provided in lieu of source code',
       bullets: [
         'Video Skip Controls: modifies the number of seconds skipped by pressing left/right arrow keys. Applicable on YouTube, ok.ru, VK, and all major streaming sites.',
-        'Sort Restore: re-enables the ability to sort a channel\'s videos by upload date and popularity — a feature YouTube removed — by patching the rendered UI at runtime.',
+        'Sort Restore: re-enables the ability to sort a channel\'s videos by upload date and view count — a feature YouTube removed — by patching the rendered UI at runtime.',
       ],
     },
   ],
