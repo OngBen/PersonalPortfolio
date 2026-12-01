@@ -163,11 +163,40 @@ const data = {
       years: '2006 – 2020',
     },
   ],
+  experience: [
+    {
+      role: 'Quality Assurance Intern (OJT)',
+      company: 'Mega Cat Studios',
+      companyUrl: 'https://megacatstudios.com',
+      location: 'Metro Manila Office (Remote)',
+      period: 'May 2023 – Aug 2023',
+      summary: 'Performed structured QA testing on two commercially released titles — Renfield: Bring Your Own Blood and FNAF: Into the Pit — tracking and regressing bugs through the full development lifecycle using Mantis Bug Tracker.',
+      bullets: [
+        { label: 'Bug tracking & regression', text: 'Logged and verified bug reports in Mantis across multiple active titles, ensuring consistent reproduction steps and severity classification during active sprints.' },
+        { label: 'Highest rate of improvement in batch', text: 'Recognised by supervisors for the most significant performance growth among peers over the internship period, demonstrating fast learning and adaptability in a professional studio environment.' },
+      ],
+      tags: ['QA Testing', 'Mantis Bug Tracker', 'Regression Testing', 'Game QA'],
+    },
+  ],
+  education: [
+    {
+      degree: 'BS (Honors) & MS (Honors) in Computer Science',
+      school: 'De La Salle University',
+      location: 'Manila, Philippines',
+      years: '2020 – 2025',
+    },
+    {
+      degree: 'General Education',
+      school: "St. Stephen's High School",
+      location: 'Philippines',
+      years: '2006 – 2020',
+    },
+  ],
 };
 
 /* ── Sub-components ── */
 function NavBar({ active }) {
-  const links = ['About', 'Skills', 'Projects', 'Education'];
+  const links = ['About', 'Skills', 'Experience', 'Projects', 'Education'];
   return (
     <nav className="nav">
       <span className="navLogo">Ben O.</span>
@@ -245,6 +274,44 @@ function Skills() {
                 <span key={s} className="tag">{s}</span>
               ))}
             </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section className="section" id="experience">
+      <SectionLabel>Experience</SectionLabel>
+      <div className="expList">
+        {data.experience.map((e, i) => (
+          <div key={i} className="expCard">
+            <div className="expTop">
+              <div className="expLeft">
+                <h3 className="expRole">{e.role}</h3>
+                <div className="expMeta">
+                  <a href={e.companyUrl} target="_blank" rel="noreferrer" className="expCompany">
+                    {e.company}
+                  </a>
+                  <span className="expDot">·</span>
+                  <span className="expLocation">{e.location}</span>
+                </div>
+                <div className="techTags" style={{ marginTop: '10px' }}>
+                  {e.tags.map((t) => <span key={t} className="techTag">{t}</span>)}
+                </div>
+              </div>
+              <span className="expPeriod">{e.period}</span>
+            </div>
+            <p className="expSummary">{e.summary}</p>
+            <ul className="projectBullets">
+              {e.bullets.map((b, bi) => (
+                <li key={bi}>
+                  <strong>{b.label} — </strong>{b.text}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
@@ -414,7 +481,7 @@ function Footer() {
 function useActiveSection() {
   const [active, setActive] = useState('about');
   useEffect(() => {
-    const ids = ['about', 'skills', 'projects', 'education'];
+    const ids = ['about', 'skills', 'experience', 'projects', 'education'];
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
@@ -436,6 +503,7 @@ export default function App() {
       <main className="main">
         <Hero />
         <Skills />
+        <Experience />
         <Projects />
         <Education />
       </main>
